@@ -24,6 +24,7 @@ nav { max-width: 1100px; margin: auto; padding: 20px 28px; display: flex; align-
 .nav-links a { text-decoration: none; }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--gold); }
 .hero { text-align: center; padding: 90px 26px 75px; border-bottom: 5px solid var(--crimson); background: linear-gradient(145deg, #1c2e4a, var(--navy)); }
+.hero-emblem { display: block; width: clamp(130px, 26vmin, 220px); height: auto; margin: -18px auto 4px; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
 .hero h1 { margin: 4px 0 18px; color: var(--gold); font-size: clamp(42px, 8vw, 88px); line-height: 1.06; font-weight: normal; letter-spacing: .025em; }
 .label { font: 13px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .hero p { max-width: 660px; margin: 0 auto 20px; color: var(--muted); font-size: 20px; }
@@ -65,6 +66,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
   </nav>
 </header>
 <div class="hero">
+  <img class="hero-emblem" src="emblem.png" alt="" width="1206" height="1011">
   <div class="label">An Independent Online Poetry Journal</div>
   <h1>Igneous Journal</h1>
   <p>A space for poetic discovery.</p>
