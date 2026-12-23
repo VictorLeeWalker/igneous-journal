@@ -580,6 +580,10 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       button.setAttribute("aria-haspopup", "dialog");
       button.appendChild(cover);
       const visibleTitle = heading.cloneNode(true);
+      const author = details.querySelector("p").textContent.trim()
+        .replace(/^Edited by\s+/i, "")
+        .replace(/\s+\(editor\)$/i, "");
+      visibleTitle.appendChild(document.createTextNode(" - " + author));
 
       button.addEventListener("click", () => {
         const info = details.cloneNode(true);
