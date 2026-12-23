@@ -63,6 +63,33 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 .poem-lines { font: inherit; white-space: pre; overflow-x: auto; padding-bottom: 10px; }
 .sources { color: var(--muted); font-size: 15px; }
 @media (max-width:620px) { .resource { grid-template-columns: 1fr; gap: 22px; } .resource figure { max-width: 200px; } }
+
+/* Library bookshelf and book details */
+.category-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.library-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 30px 22px; align-items: start; }
+.library-grid .resource { display: block; text-align: center; min-width: 0; margin: 0; padding: 0; border: 0; }
+.library-grid .resource .book-cover { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(155px, 23vw, 225px); background: transparent; border: 0; padding: 0; cursor: pointer; }
+.library-grid .resource .book-cover img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid rgba(210,173,112,.35); }
+.book-cover:hover img { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
+.book-cover:focus-visible, .dialog-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+.library-grid .resource h3 { color: var(--gold); font-size: 17px; line-height: 1.35; margin: 12px 0 0; overflow-wrap: anywhere; }
+#book-dialog { width: min(740px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; margin: auto; padding: 28px; color: var(--text); background: var(--deep-navy); border: 1px solid var(--gold); border-radius: 4px; font: inherit; }
+#book-dialog::backdrop { background: rgba(0,0,0,.75); }
+.dialog-close { display: block; margin: 0 0 20px auto; padding: 8px 18px; color: var(--text); border: 1px solid var(--gold); background: transparent; font: 15px Arial,sans-serif; cursor: pointer; }
+.dialog-close:hover { background: var(--crimson); }
+#dialog-book { display: grid; grid-template-columns: minmax(120px,180px) minmax(0,1fr); align-items: start; gap: 25px; }
+#dialog-book figure { margin: 0; }
+#dialog-book img { display: block; width: 100%; height: auto; border: 1px solid rgba(210,173,112,.35); }
+#dialog-book figcaption { color: var(--muted); font: 13px/1.5 Arial,sans-serif; margin-top: 8px; }
+#dialog-book h3 { margin: 0 0 14px; color: var(--gold); font-size: clamp(25px, 4vw, 35px); line-height: 1.2; font-weight: normal; }
+@media (max-width: 620px) {
+  .library-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 16px; }
+  .library-grid .resource .book-cover { height: 185px; }
+  .library-grid .resource h3 { font-size: 16px; }
+  #book-dialog { padding: 20px; }
+  #dialog-book { grid-template-columns: 1fr; gap: 18px; }
+  #dialog-book figure { max-width: 145px; }
+}
 </style>
 </head>
 <body>
@@ -87,8 +114,13 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 <main>
   <section>
     <p>A reading library for poets seeking to develop their craft and explore the work of Black poets in Africa and throughout the African diaspora, alongside poetry from other literary traditions.</p>
+    <div class="category-links" aria-label="Book categories">
+      <a class="button" href="#anthologies">Anthologies</a>
+      <a class="button" href="#poetry-collections">Poetry Collections</a>
+      <a class="button" href="#craft-of-poetry">Craft of Poetry</a>
+    </div>
   </section>
-  <section>
+  <section id="anthologies">
     <h2>Anthologies</h2>
     <article class="resource">
       <figure>
@@ -117,7 +149,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       </div>
     </article>
   </section>
-  <section>
+  <section id="poetry-collections">
     <h2>Poetry Collections</h2>
     <article class="resource">
       <figure>
@@ -435,7 +467,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       <div><h3><em>The January Children</em></h3><p>Safia Elhillo</p><p>University of Nebraska Press · ISBN 9780803295988</p><p>Poems of Sudanese history, displacement, language, diaspora, and belonging.</p><p><a href="https://www.nebraskapress.unl.edu/nebraska/9780803295988/the-january-children/">View book information</a></p></div>
     </article>
   </section>
-  <section>
+  <section id="craft-of-poetry">
     <h2>Craft of Poetry</h2>
     <article class="resource">
       <figure>
@@ -504,6 +536,68 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     </article>
   </section>
 </main>
+<dialog id="book-dialog" aria-labelledby="dialog-title">
+  <button class="dialog-close" type="button">Close</button>
+  <div id="dialog-book"></div>
+</dialog>
+<script>
+(function () {
+  const dialog = document.getElementById("book-dialog");
+  if (!dialog || typeof dialog.showModal !== "function") return;
+
+  const body = document.getElementById("dialog-book");
+  const close = dialog.querySelector(".dialog-close");
+  let opener = null;
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    body.replaceChildren();
+    if (opener) opener.focus();
+    opener = null;
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+
+  for (const section of document.querySelectorAll("main section[id]")) {
+    const cards = Array.from(section.querySelectorAll("article.resource"));
+    if (!cards.length) continue;
+    const grid = document.createElement("div");
+    grid.className = "library-grid";
+    section.appendChild(grid);
+    for (const card of cards) {
+      const figure = card.querySelector("figure");
+      const details = card.querySelector(":scope > div");
+      const heading = details.querySelector("h3");
+      const title = heading.textContent;
+      const cover = figure.querySelector("img").cloneNode(true);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "book-cover";
+      button.setAttribute("aria-label", "View details for " + title);
+      button.setAttribute("aria-haspopup", "dialog");
+      button.appendChild(cover);
+      const visibleTitle = heading.cloneNode(true);
+
+      button.addEventListener("click", () => {
+        const info = details.cloneNode(true);
+        info.querySelector("h3").id = "dialog-title";
+        const photo = figure.cloneNode(true);
+        photo.querySelector("img").removeAttribute("loading");
+        body.replaceChildren(photo, info);
+        opener = button;
+        dialog.showModal();
+        close.focus();
+      });
+      card.replaceChildren(button, visibleTitle);
+      grid.appendChild(card);
+    }
+  }
+})();
+</script>
+
 <footer>Igneous Journal</footer>
 </body>
 </html>
