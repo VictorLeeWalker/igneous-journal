@@ -53,6 +53,23 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
   .project { padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.editor-profile {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+}
+.editor-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid rgba(210,173,112,.35);
+}
+@media (max-width: 620px) {
+  .editor-profile { grid-template-columns: 1fr; gap: 22px; }
+  .editor-photo { max-width: 220px; }
+}
 </style>
 </head>
 <body>
@@ -63,6 +80,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       <a href="home.html">Home</a>
       <a href="unfinal.html">The Unfinal Review</a>
       <a href="editors.html" aria-current="page">About the Editors</a>
+      <a href="advisors.html">Board of Advisors</a>
       <a href="library.html">Library</a>
       <a href="black-poets.html">Black Poets</a>
     </div>
@@ -75,9 +93,14 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 </div>
 <main>
   <section>
-    <h2>Victor Lee Walker</h2>
-    <p class="tagline">Founder and Editor-in-Chief</p>
-    <p>Victor Lee Walker is a poet and writer based in the Bronx, New York. He earned his B.A. in Africana Studies from Lehman College, where he is currently pursuing an M.A. in English with a concentration in Creative Writing (Poetry). His creative and scholarly interests include Afrosurrealism, Black cultural memory, identity, and poetic experimentation. He is also the founder of The Afrosurreal Lab, a public resource dedicated to the study and exploration of Afrosurrealism.</p>
+    <article class="editor-profile">
+      <img class="editor-photo" src="https://victorleewalker.github.io/the-gods-we-inherit/Victor1.jpg" alt="Portrait of Victor Lee Walker">
+      <div>
+        <h2>Victor Lee Walker</h2>
+        <p class="tagline">Founder and Editor-in-Chief</p>
+        <p>Victor Lee Walker is a poet and writer based in the Bronx, New York. He earned his B.A. in Africana Studies from Lehman College, where he is currently pursuing an M.A. in English with a concentration in Creative Writing (Poetry). His creative and scholarly interests include Afrosurrealism, Black cultural memory, identity, and poetic experimentation. He is also the founder of The Afrosurreal Lab, a public resource dedicated to the study and exploration of Afrosurrealism.</p>
+      </div>
+    </article>
   </section>
   <section>
     <h2>Guest Editors</h2>
