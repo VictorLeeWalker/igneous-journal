@@ -68,11 +68,25 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 .category-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 30px 22px; align-items: start; }
 .library-grid .resource { display: block; text-align: center; min-width: 0; margin: 0; padding: 0; border: 0; }
-.library-grid .resource .book-cover { display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(155px, 23vw, 225px); background: transparent; border: 0; padding: 0; cursor: pointer; }
+.library-grid .resource .book-cover { position: relative; display: flex; align-items: flex-end; justify-content: center; width: 100%; height: clamp(155px, 23vw, 225px); background: transparent; border: 0; padding: 0; cursor: pointer; }
 .library-grid .resource .book-cover img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid rgba(210,173,112,.35); }
+.library-grid .resource .book-cover::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  right: -11px;
+  top: 100%;
+  height: 10px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 2px solid #0b1527;
+  background: linear-gradient(to bottom, #334765, #101d32);
+  box-shadow: 0 5px 7px rgba(0,0,0,.4);
+  pointer-events: none;
+}
+.library-grid .resource .book-cover img { filter: drop-shadow(3px 3px 4px rgba(0,0,0,.45)); }
 .book-cover:hover img { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold); }
 .book-cover:focus-visible, .dialog-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
-.library-grid .resource h3 { color: var(--gold); font-size: 17px; line-height: 1.35; margin: 12px 0 0; overflow-wrap: anywhere; }
+.library-grid .resource h3 { color: var(--gold); font-size: 17px; line-height: 1.35; margin: 24px 0 0; overflow-wrap: anywhere; }
 #book-dialog { width: min(740px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; margin: auto; padding: 28px; color: var(--text); background: var(--deep-navy); border: 1px solid var(--gold); border-radius: 4px; font: inherit; }
 #book-dialog::backdrop { background: rgba(0,0,0,.75); }
 .dialog-close { display: block; margin: 0 0 20px auto; padding: 8px 18px; color: var(--text); border: 1px solid var(--gold); background: transparent; font: 15px Arial,sans-serif; cursor: pointer; }
@@ -85,6 +99,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 @media (max-width: 620px) {
   .library-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px 16px; }
   .library-grid .resource .book-cover { height: 185px; }
+  .library-grid .resource .book-cover::after { left: -8px; right: -8px; }
   .library-grid .resource h3 { font-size: 16px; }
   #book-dialog { padding: 20px; }
   #dialog-book { grid-template-columns: 1fr; gap: 18px; }
@@ -154,6 +169,19 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     <article class="resource">
       <figure><a href="https://wwnorton.co.uk/books/9780393358483-an-american-sunrise-786a7cc6-5e2a-44e1-b642-cbebfb349be1"><img src="https://www.joyharjo.com/assets/book/an-american-sunrise.png" alt="Cover of An American Sunrise" width="500" height="709" loading="lazy"></a><figcaption>Book cover: Author’s website</figcaption></figure>
       <div><h3><em>An American Sunrise</em></h3><p>Joy Harjo</p><p>W. W. Norton · ISBN 9780393358483</p><p>Poems connecting Muscogee ancestral memory, forced removal, homeland, and renewal.</p><p><a href="https://wwnorton.co.uk/books/9780393358483-an-american-sunrise-786a7cc6-5e2a-44e1-b642-cbebfb349be1">View book information</a></p></div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://books.google.com/books?id=CEMr0QEACAAJ"><img src="https://i0.wp.com/americanwritersmuseum.org/wp-content/uploads/2026/03/Annie-Allen-1.png?w=628&amp;ssl=1" alt="Cover of Annie Allen" width="628" height="942" loading="lazy"></a>
+        <figcaption>Book cover: American Writers Museum</figcaption>
+      </figure>
+      <div>
+        <h3><em>Annie Allen</em></h3>
+        <p>Gwendolyn Brooks</p>
+        <p>Brooks Permissions, 75th anniversary edition, 2024 (first published 1949) &middot; ISBN 9780979580352</p>
+        <p>Brooks’s Pulitzer Prize-winning collection traces a young Black woman’s life from childhood to adulthood. This anniversary edition also includes tribute poems and essays.</p>
+        <p><a href="https://books.google.com/books?id=CEMr0QEACAAJ">View book information</a></p>
+      </div>
     </article>
     <article class="resource">
       <figure>
@@ -358,6 +386,20 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     </article>
     <article class="resource">
       <figure>
+        <a href="https://www.moma.org/collection/works/156263"><img src="https://www.reed.edu/artbooks/assets/images/artist_books/morrison/images/1.jpg" alt="Cover of Five Poems" width="593" height="385" loading="lazy"></a>
+        <figcaption>Book photograph: Reed College artist’s book collection</figcaption>
+      </figure>
+      <div>
+        <h3><em>Five Poems</em></h3>
+        <p>Toni Morrison</p>
+        <p>Rainmaker Editions, 2002</p>
+        <p>A rare illustrated collection of five poems with silhouettes by Kara Walker. The Believer republished the poems, making them available to read online.</p>
+        <p><a href="https://www.moma.org/collection/works/156263">View book information</a></p>
+        <p><a href="https://believermagazine.substack.com/p/five-poems-by-toni-morrison">Read all five poems at The Believer</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
         <a href="https://nupress.northwestern.edu/9780810134331/incendiary-art/"><img src="https://covers.openlibrary.org/b/isbn/9780810134331-L.jpg?default=false" alt="Cover of Incendiary Art" width="333" height="500" loading="lazy"></a>
         <figcaption>Book cover: Open Library</figcaption>
       </figure>
@@ -372,6 +414,19 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     <article class="resource">
       <figure><a href="https://www.nebraskapress.unl.edu/nebraska/9780803295988/the-january-children/"><img src="https://africanpoetrybf.brown.edu/wp-content/uploads/2012/06/1januarychildren.jpg" alt="Cover of The January Children" width="333" height="500" loading="lazy"></a><figcaption>Book cover: African Poetry Book Fund</figcaption></figure>
       <div><h3><em>The January Children</em></h3><p>Safia Elhillo</p><p>University of Nebraska Press · ISBN 9780803295988</p><p>Poems of Sudanese history, displacement, language, diaspora, and belonging.</p><p><a href="https://www.nebraskapress.unl.edu/nebraska/9780803295988/the-january-children/">View book information</a></p></div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.beacon.org/Jimmys-Blues-and-Other-Poems-P1027.aspx"><img src="https://images2.penguinrandomhouse.com/cover/9780807084861" alt="Cover of Jimmy’s Blues and Other Poems" width="291" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Beacon Press / Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>Jimmy’s Blues and Other Poems</em></h3>
+        <p>James Baldwin</p>
+        <p>Beacon Press, 2014 &middot; ISBN 9780807084861</p>
+        <p>Baldwin’s published poetry, bringing together the poems of Jimmy’s Blues and the previously limited-edition Gypsy.</p>
+        <p><a href="https://www.beacon.org/Jimmys-Blues-and-Other-Poems-P1027.aspx">View book information</a></p>
+      </div>
     </article>
     <article class="resource">
       <figure>
@@ -471,6 +526,71 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     <h2>Craft of Poetry</h2>
     <article class="resource">
       <figure>
+        <a href="https://www.graywolfpress.org/books/art-daring"><img src="https://images.macmillan.com/folio-assets/macmillan_us_frontbookcovers_1000H/9781555976811.jpg" alt="Cover of The Art of Daring: Risk, Restlessness, Imagination" width="713" height="1000" loading="lazy"></a>
+        <figcaption>Book cover: Graywolf Press / Macmillan</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Art of Daring: Risk, Restlessness, Imagination</em></h3>
+        <p>Carl Phillips</p>
+        <p>Graywolf Press, 2014 &middot; ISBN 9781555976811</p>
+        <p>Essays on poetic imagination, revision, interpretation and the importance of taking creative risks.</p>
+        <p><a href="https://www.graywolfpress.org/books/art-daring">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://thirdworldpressfoundation.org/products/a-capsule-course-in-black-poetry-writing"><img src="https://thirdworldpressfoundation.org/cdn/shop/files/9780883784402_cc96ea58-eda6-48e1-9dd0-a17189b3c8e7_1024x1024.jpg?v=1744387266" alt="Cover of A Capsule Course in Black Poetry Writing" width="298" height="475" loading="lazy"></a>
+        <figcaption>Book cover: Third World Press</figcaption>
+      </figure>
+      <div>
+        <h3><em>A Capsule Course in Black Poetry Writing</em></h3>
+        <p>Gwendolyn Brooks, Keorapetse Kgositsile, Haki R. Madhubuti and Dudley Randall</p>
+        <p>Third World Press &middot; ISBN 9780883784402</p>
+        <p>Four Black poets examine poetic technique, the responsibilities of writers, and how a poem develops through revision.</p>
+        <p><a href="https://thirdworldpressfoundation.org/products/a-capsule-course-in-black-poetry-writing">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.penguinrandomhouse.com/books/117664/the-dancing-mind-by-toni-morrison/"><img src="https://images2.penguinrandomhouse.com/cover/9780307388094" alt="Cover of The Dancing Mind" width="268" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Dancing Mind</em></h3>
+        <p>Toni Morrison</p>
+        <p>Vintage, 2007 paperback (first published 1996) &middot; ISBN 9780307388094</p>
+        <p>A short reflection on the pleasures, necessities and difficulties of the reading and writing life.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/117664/the-dancing-mind-by-toni-morrison/">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://catalog.freelibrary.org/Record/2665869/Description"><img src="https://covers.openlibrary.org/b/isbn/9780063278189-L.jpg?default=false" alt="Cover of How We Do It: Black Writers on Craft, Practice, and Skill" width="328" height="500" loading="lazy"></a>
+        <figcaption>Book cover: Open Library</figcaption>
+      </figure>
+      <div>
+        <h3><em>How We Do It: Black Writers on Craft, Practice, and Skill</em></h3>
+        <p>Jericho Brown (editor)</p>
+        <p>Amistad, 2023 &middot; ISBN 9780063278189</p>
+        <p>Essays and interviews by Black writers on language, form, creative practice and the work of writing across literary genres.</p>
+        <p><a href="https://catalog.freelibrary.org/Record/2665869/Description">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.haymarketbooks.org/books/2877-june-jordan-s-poetry-for-the-people-expanded-edition"><img src="https://cdn-ed.haymarketbooks.org/images/000008/859/9798888906583-f_medium_retina-27f20868fe072b4d9dd8353f291e9cfc.jpg20260710-57-9n9mmq" alt="Cover of June Jordan’s Poetry for the People: A Revolutionary Blueprint" width="500" height="642" loading="lazy"></a>
+        <figcaption>Book cover: Haymarket Books</figcaption>
+      </figure>
+      <div>
+        <h3><em>June Jordan’s Poetry for the People: A Revolutionary Blueprint</em></h3>
+        <p>June Jordan</p>
+        <p>Haymarket Books, expanded edition, 2026 &middot; ISBN 9798888906583</p>
+        <p>Edited by Lauren Muller and the Blueprint Collective. A community-centered guide to writing, reading, teaching and workshopping poetry.</p>
+        <p><a href="https://www.haymarketbooks.org/books/2877-june-jordan-s-poetry-for-the-people-expanded-edition">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
         <a href="https://www.penguinrandomhouse.com/books/299308/the-ode-less-travelled-by-stephen-fry/"><img src="https://images2.penguinrandomhouse.com/cover/9781592403110" alt="Cover of The Ode Less Travelled" width="299" height="450" loading="lazy"></a>
         <figcaption>Book cover: Gotham Books / Penguin Random House</figcaption>
       </figure>
@@ -523,6 +643,32 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     </article>
     <article class="resource">
       <figure>
+        <a href="https://www.penguinrandomhouse.com/books/566846/the-source-of-self-regard-by-toni-morrison/"><img src="https://images2.penguinrandomhouse.com/cover/9780525562795" alt="Cover of The Source of Self-Regard: Selected Essays, Speeches, and Meditations" width="292" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Source of Self-Regard: Selected Essays, Speeches, and Meditations</em></h3>
+        <p>Toni Morrison</p>
+        <p>Vintage, 2020 paperback (first published 2019) &middot; ISBN 9780525562795</p>
+        <p>Morrison reflects on language, literature, Black artistic expression, her own creative work and the artist’s place in society.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/566846/the-source-of-self-regard-by-toni-morrison/">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://lsupress.org/9780807176092/subjects-in-poetry/"><img src="https://www.pw.org/files/small_press_images/subjects_in_poetry.jpg" alt="Cover of Subjects in Poetry" width="323" height="500" loading="lazy"></a>
+        <figcaption>Book cover: Poets &amp; Writers</figcaption>
+      </figure>
+      <div>
+        <h3><em>Subjects in Poetry</em></h3>
+        <p>Daniel Brown</p>
+        <p>LSU Press, 2021 &middot; ISBN 9780807176092</p>
+        <p>A study of how choosing a subject shapes a poem, with close readings and practical guidance on finding and developing subjects.</p>
+        <p><a href="https://lsupress.org/9780807176092/subjects-in-poetry/">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
         <a href="https://twc.org/handbook-of-poetic-forms"><img src="https://covers.openlibrary.org/b/isbn/9780915924608-L.jpg?default=false" alt="Cover of The Teachers &amp; Writers Handbook of Poetic Forms" width="300" height="475" loading="lazy"></a>
         <figcaption>Book cover: Open Library</figcaption>
       </figure>
@@ -532,6 +678,19 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
         <p>Teachers &amp; Writers Collaborative, second edition &middot; ISBN 9780915924608</p>
         <p>A reference guide to 76 traditional and modern poetic forms, with histories, examples, and suggestions for writing in each form.</p>
         <p><a href="https://twc.org/handbook-of-poetic-forms">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.wavepoetry.com/products/to-float-in-the-space-between"><img src="https://www.wavepoetry.com/cdn/shop/products/To_Float_in_the_Space_Between_COVER_for_WEB.jpg?v=1523568795" alt="Cover of To Float in the Space Between: A Life and Work in Conversation with the Life and Work of Etheridge Knight" width="354" height="498" loading="lazy"></a>
+        <figcaption>Book cover: Wave Books</figcaption>
+      </figure>
+      <div>
+        <h3><em>To Float in the Space Between: A Life and Work in Conversation with the Life and Work of Etheridge Knight</em></h3>
+        <p>Terrance Hayes</p>
+        <p>Wave Books, 2018 &middot; ISBN 9781940696614</p>
+        <p>Essays and drawings in conversation with poet Etheridge Knight, exploring artistic influence, poetic identity and Black literary traditions.</p>
+        <p><a href="https://www.wavepoetry.com/products/to-float-in-the-space-between">View book information</a></p>
       </div>
     </article>
   </section>
