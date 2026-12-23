@@ -1,1 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Poetry, anthologies and craft resources for Black poets.">
+<title>Library | Igneous Journal</title>
+<style>
+:root {
+  --navy: #14233c; --deep-navy: #101d32;
+  --crimson: #a32143; --gold: #d2ad70;
+  --text: #f4eee5; --muted: #c5cdd9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--navy); color: var(--text); font: 18px/1.75 Georgia, "Times New Roman", serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+header { border-bottom: 1px solid rgba(210,173,112,.35); }
+nav { max-width: 1100px; margin: auto; padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); font-weight: bold; font-size: 19px; text-decoration: none; }
+.header-emblem { display: block; width: 76px; height: auto; flex-shrink: 0; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 20px; font: 14px/1.5 Arial, sans-serif; }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--gold); }
+.hero { text-align: center; padding: 90px 26px 75px; border-bottom: 5px solid var(--crimson); background: linear-gradient(145deg, #1c2e4a, var(--navy)); }
+.hero-emblem { display: block; width: clamp(130px, 26vmin, 220px); height: auto; margin: -18px auto 4px; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
+.hero h1 { margin: 4px 0 18px; color: var(--gold); font-size: clamp(42px, 8vw, 88px); line-height: 1.06; font-weight: normal; letter-spacing: .025em; }
+.label { font: 13px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hero p { max-width: 660px; margin: 0 auto 20px; color: var(--muted); font-size: 20px; }
+.hero .launch { color: var(--gold); font-size: clamp(27px, 5vw, 37px); font-weight: normal; margin: 18px auto 0; }
+.button { display: inline-block; padding: 10px 26px; background: var(--crimson); color: var(--text); font: bold 15px/1.6 Arial, sans-serif; text-decoration: none; border-radius: 3px; }
+.button:hover { background: #bc3154; }
+main { max-width: 930px; margin: auto; padding: 0 28px; }
+section { padding: 54px 0; scroll-margin-top: 20px; }
+section + section { border-top: 1px solid rgba(210,173,112,.28); }
+h2 { color: var(--gold); font-size: clamp(30px, 5vw, 43px); line-height: 1.2; font-weight: normal; margin: 0 0 20px; }
+p { margin: 0 0 17px; }
+.project { background: var(--deep-navy); border-left: 5px solid var(--crimson); padding: 30px; }
+.project h2 { margin: 8px 0 12px; }
+.tagline { color: var(--gold); font-size: 22px; font-style: italic; }
+ul { padding-left: 24px; }
+li { margin: 10px 0; }
+.notice { background: var(--deep-navy); border: 1px solid rgba(210,173,112,.4); padding: 18px 22px; margin-top: 26px; }
+.notice p { margin: 0; }
+footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,173,112,.35); color: var(--muted); font: 14px/1.6 Arial, sans-serif; }
+@media (max-width: 620px) {
+  nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 22px; }
+  .nav-links { gap: 14px; }
+  .hero { padding: 65px 22px 55px; }
+  main { padding: 0 22px; }
+  section { padding: 42px 0; }
+  .project { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+.resource { display: grid; grid-template-columns: minmax(120px,180px) minmax(0,1fr); gap: 30px; align-items: start; }
+.resource figure { margin: 0; }
+.resource img { display: block; width: 100%; height: auto; border: 1px solid rgba(210,173,112,.35); }
+.resource figcaption { font: 13px/1.5 Arial,sans-serif; color: var(--muted); margin-top: 8px; }
+.resource h3 { margin-top: 0; }
+.poem-lines { font: inherit; white-space: pre; overflow-x: auto; padding-bottom: 10px; }
+.sources { color: var(--muted); font-size: 15px; }
+@media (max-width:620px) { .resource { grid-template-columns: 1fr; gap: 22px; } .resource figure { max-width: 200px; } }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="home.html"><img class="header-emblem" src="emblem.png" alt="" width="1206" height="1011"><span>Igneous Journal</span></a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="unfinal.html">The Unfinal Review</a>
+      <a href="editors.html">About the Editors</a>
+      <a href="library.html" aria-current="page">Library</a>
+      <a href="black-poets.html">Black Poets</a>
+    </div>
+  </nav>
+</header>
+<div class="hero">
+  <img class="hero-emblem" src="emblem.png" alt="" width="1206" height="1011">
+  <div class="label">Igneous Journal</div>
+  <h1>Library</h1>
+</div>
+<main>
+  <section>
+    <p>A reading library for poets seeking to develop their craft and explore the work of Black poets in Africa and throughout the African diaspora.</p>
+  </section>
+  <section>
+    <h2>Poetry and Anthologies</h2>
+    <article class="resource">
+      <figure>
+        <a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/"><img src="https://images2.penguinrandomhouse.com/cover/9780553275636" alt="Cover of The Black Poets, edited by Dudley Randall" width="274" height="450" loading="lazy"></a>
+        <figcaption>Book cover: <a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/">Bantam / Penguin Random House</a></figcaption>
+      </figure>
+      <div>
+        <h2><em>The Black Poets</em></h2>
+        <p>Edited by Dudley Randall</p>
+        <p>Bantam, 1985 edition &middot; ISBN 9780553275636</p>
+        <p>This anthology brings together Black American poetry, from songs and folk traditions to the work of modern poets. It offers readers an opportunity to explore the range of Black poetic expression across generations, forms, and subjects.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/">View book information</a></p>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>Igneous Journal</footer>
+</body>
+</html>
