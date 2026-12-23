@@ -64,6 +64,14 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 .sources { color: var(--muted); font-size: 15px; }
 @media (max-width:620px) { .resource { grid-template-columns: 1fr; gap: 22px; } .resource figure { max-width: 200px; } }
 
+/* Poetry libraries and online archives */
+.library-resources { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px; border-top: 1px solid rgba(210,173,112,.28); padding-top: 25px; margin-top: 24px; }
+.library-resources h2 { font-size: 25px; margin-bottom: 10px; }
+.library-resources ul { font-size: 16px; line-height: 1.55; }
+.library-resources p { font-size: 16px; }
+.library-resources a { color: var(--gold); }
+@media (max-width:620px) { .library-resources { grid-template-columns: 1fr; gap: 12px; } }
+
 /* Library bookshelf and book details */
 .category-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .library-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 30px 22px; align-items: start; }
@@ -129,10 +137,37 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 <main>
   <section>
     <p>A reading library for poets seeking to develop their craft and explore the work of Black poets in Africa and throughout the African diaspora, alongside poetry from other literary traditions.</p>
+
+    <p>Some books in this collection are rare, out of print, or difficult to find. They are included because their literary and historical significance makes them worth discovering, regardless of their availability. Many of these titles may be available at <a href="https://poetshouse.org/" target="_blank" rel="noopener noreferrer">Poets House</a> in New York City, or through other poetry libraries and special collections. Please consult their catalogs before visiting.</p>
     <div class="category-links" aria-label="Book categories">
       <a class="button" href="#anthologies">Anthologies</a>
       <a class="button" href="#poetry-collections">Poetry Collections</a>
       <a class="button" href="#craft-of-poetry">Craft of Poetry</a>
+    </div>
+    <div class="library-resources">
+      <div>
+        <h2>Poetry Libraries</h2>
+        <ul>
+          <li><a href="https://poetshouse.org/" target="_blank" rel="noopener noreferrer">Poets House</a> &mdash; New York City</li>
+          <li><a href="https://libguides.nypl.org/schomburgpoetry" target="_blank" rel="noopener noreferrer">Schomburg Center for Research in Black Culture</a> &mdash; Harlem, New York</li>
+          <li><a href="https://www.poetryfoundation.org/library" target="_blank" rel="noopener noreferrer">Poetry Foundation Library</a> &mdash; Chicago</li>
+          <li><a href="https://poetry.arizona.edu/library/library-collections/books-and-broadsides" target="_blank" rel="noopener noreferrer">University of Arizona Poetry Center</a> &mdash; Tucson</li>
+          <li><a href="https://library.buffalo.edu/specialcollections/pl.html" target="_blank" rel="noopener noreferrer">The Poetry Collection, University at Buffalo</a> &mdash; Buffalo, New York</li>
+          <li><a href="https://www.southbankcentre.co.uk/venues/national-poetry-library/" target="_blank" rel="noopener noreferrer">National Poetry Library</a> &mdash; London</li>
+        </ul>
+        <p><a href="https://collections.poetshouse.org/" target="_blank" rel="noopener noreferrer">Poets House catalog and digital archive</a></p>
+      </div>
+      <div>
+        <h2>Online Poetry Archives</h2>
+        <ul>
+          <li><a href="https://poets.org/poems" target="_blank" rel="noopener noreferrer">Poets.org</a> &mdash; Academy of American Poets</li>
+          <li><a href="https://www.poetryfoundation.org/poems" target="_blank" rel="noopener noreferrer">Poetry Foundation</a> &mdash; Poems and poet biographies</li>
+          <li><a href="https://www.writing.upenn.edu/pennsound/index.php" target="_blank" rel="noopener noreferrer">PennSound</a> &mdash; Recordings of poets reading their work</li>
+          <li><a href="https://poetryarchive.org/" target="_blank" rel="noopener noreferrer">Poetry Archive</a> &mdash; Recorded poetry</li>
+          <li><a href="https://www.loc.gov/collections/" target="_blank" rel="noopener noreferrer">Library of Congress Digital Collections</a> &mdash; Historical and rare materials</li>
+          <li><a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer">Project Gutenberg</a> &mdash; Free public-domain books</li>
+        </ul>
+      </div>
     </div>
   </section>
   <section id="anthologies">
@@ -152,6 +187,19 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
     </article>
     <article class="resource">
       <figure>
+        <a href="https://www.ugapress.org/9780820334318/black-nature/" target="_blank" rel="noopener noreferrer"><img src="https://georgia-press-us.imgix.net/covers/9780820334318.jpg?auto=format&amp;w=298" alt="Cover of Black Nature: Four Centuries of African American Nature Poetry" width="298" height="447" loading="lazy"></a>
+        <figcaption>Book cover: University of Georgia Press</figcaption>
+      </figure>
+      <div>
+        <h3><em>Black Nature: Four Centuries of African American Nature Poetry</em></h3>
+        <p>Camille T. Dungy (editor)</p>
+        <p>University of Georgia Press, 2009 &middot; ISBN 9780820334318</p>
+        <p>Poetry that explores the natural world through African American experiences, challenging narrow assumptions about Black poetry and nature writing.</p>
+        <p><a href="https://www.ugapress.org/9780820334318/black-nature/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
         <a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/" target="_blank" rel="noopener noreferrer"><img src="https://images2.penguinrandomhouse.com/cover/9780553275636" alt="Cover of The Black Poets, edited by Dudley Randall" width="274" height="450" loading="lazy"></a>
         <figcaption>Book cover: <a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/" target="_blank" rel="noopener noreferrer">Bantam / Penguin Random House</a></figcaption>
       </figure>
@@ -161,6 +209,111 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
         <p>Bantam, 1985 edition &middot; ISBN 9780553275636</p>
         <p>This anthology brings together Black American poetry, from songs and folk traditions to the work of modern poets. It offers readers an opportunity to explore the range of Black poetic expression across generations, forms, and subjects.</p>
         <p><a href="https://www.penguinrandomhouse.com/books/137530/the-black-poets-by-dudley-randall/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://ingramacademic.com/products/the-book-of-american-negro-poetry-9781513282404" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/9781513282404-L.jpg?default=false" alt="Cover of The Book of American Negro Poetry" width="250" height="400" loading="lazy"></a>
+        <figcaption>Book cover: Open Library</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Book of American Negro Poetry</em></h3>
+        <p>James Weldon Johnson (editor)</p>
+        <p>Mint Editions, 2021 (first published 1922) &middot; ISBN 9781513282404</p>
+        <p>A landmark early anthology of African American verse, introduced by Johnson’s essay on Black creative achievement.</p>
+        <p><a href="https://ingramacademic.com/products/the-book-of-american-negro-poetry-9781513282404" target="_blank" rel="noopener noreferrer">View book information</a></p>
+        <p><a href="https://www.loc.gov/item/22005816/" target="_blank" rel="noopener noreferrer">Read the original edition at the Library of Congress</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.haymarketbooks.org/books/1109-the-breakbeat-poets-vol-2" target="_blank" rel="noopener noreferrer"><img src="https://cdn-ed.haymarketbooks.org/images/000008/053/9781608468577-be656e8a266d0db16a9c525b84b55d07.jpg20250206-36-l8it00" alt="Cover of The BreakBeat Poets Vol. 2: Black Girl Magic" width="1801" height="2699" loading="lazy"></a>
+        <figcaption>Book cover: Haymarket Books</figcaption>
+      </figure>
+      <div>
+        <h3><em>The BreakBeat Poets Vol. 2: Black Girl Magic</em></h3>
+        <p>Mahogany L. Browne, Idrissa Simmonds and Jamila Woods (editors)</p>
+        <p>Haymarket Books, 2018 &middot; ISBN 9781608468577</p>
+        <p>A collection of contemporary Black women’s poetry across the diaspora, celebrating varied forms, voices and experiences.</p>
+        <p><a href="https://www.haymarketbooks.org/books/1109-the-breakbeat-poets-vol-2" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.uapress.ua.edu/9780817352790/every-goodbye-aint-gone/" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/9780817352790-L.jpg?default=false" alt="Cover of Every Goodbye Ain’t Gone: An Anthology of Innovative Poetry by African Americans" width="333" height="500" loading="lazy"></a>
+        <figcaption>Book cover: Open Library</figcaption>
+      </figure>
+      <div>
+        <h3><em>Every Goodbye Ain’t Gone: An Anthology of Innovative Poetry by African Americans</em></h3>
+        <p>Aldon Lynn Nielsen and Lauri Ramey (editors)</p>
+        <p>University of Alabama Press, 2006 &middot; ISBN 9780817352790</p>
+        <p>Experimental African American poetry from the postwar period through the mid-1970s, including writers often overlooked in conventional literary histories.</p>
+        <p><a href="https://www.uapress.ua.edu/9780817352790/every-goodbye-aint-gone/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://canongate.co.uk/books/3851-more-fiya-a-new-collection-of-black-british-poetry/" target="_blank" rel="noopener noreferrer"><img src="https://canongate.co.uk/wp-content/uploads/2026/06/more-fiya.jpg" alt="Cover of More Fiya: A New Collection of Black British Poetry" width="1521" height="2333" loading="lazy"></a>
+        <figcaption>Book cover: Canongate</figcaption>
+      </figure>
+      <div>
+        <h3><em>More Fiya: A New Collection of Black British Poetry</em></h3>
+        <p>Kayo Chingonyi (editor)</p>
+        <p>Canongate, 2023 paperback (first published 2022) &middot; ISBN 9781838855321</p>
+        <p>An anthology of contemporary Black British poetry that brings together a wide range of voices, styles and cultural backgrounds.</p>
+        <p><a href="https://canongate.co.uk/books/3851-more-fiya-a-new-collection-of-black-british-poetry/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.penguinrandomhouse.com/books/301584/the-penguin-book-of-modern-african-poetry-by-edited-by-gerald-moore-introduction-by-gerald-moore-and-ulli-beier/" target="_blank" rel="noopener noreferrer"><img src="https://images2.penguinrandomhouse.com/cover/9780140424720" alt="Cover of The Penguin Book of Modern African Poetry" width="292" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Penguin Book of Modern African Poetry</em></h3>
+        <p>Gerald Moore and Ulli Beier (editors)</p>
+        <p>Penguin Classics, 2007 edition &middot; ISBN 9780140424720</p>
+        <p>Poetry from across Africa, representing a wide range of languages, traditions, countries and subject matter in English translation and original English.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/301584/the-penguin-book-of-modern-african-poetry-by-edited-by-gerald-moore-introduction-by-gerald-moore-and-ulli-beier/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.penguinrandomhouse.com/books/88688/soulscript-by-edited-by-june-jordan/" target="_blank" rel="noopener noreferrer"><img src="https://images2.penguinrandomhouse.com/cover/9780767918466" alt="Cover of soulscript" width="302" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>soulscript</em></h3>
+        <p>June Jordan (editor)</p>
+        <p>Broadway Books, 2004 edition (first published 1970) &middot; ISBN 9780767918466</p>
+        <p>An anthology selected by June Jordan that brings together Black poetic voices and diverse approaches to form and subject.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/88688/soulscript-by-edited-by-june-jordan/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.penguinrandomhouse.com/books/75496/the-vintage-book-of-african-american-poetry-by-michael-s-harper-and-anthony-walton-editors/" target="_blank" rel="noopener noreferrer"><img src="https://images2.penguinrandomhouse.com/cover/9780375703003" alt="Cover of The Vintage Book of African American Poetry" width="287" height="450" loading="lazy"></a>
+        <figcaption>Book cover: Penguin Random House</figcaption>
+      </figure>
+      <div>
+        <h3><em>The Vintage Book of African American Poetry</em></h3>
+        <p>Michael S. Harper and Anthony Walton (editors)</p>
+        <p>Vintage, 2000 &middot; ISBN 9780375703003</p>
+        <p>A historical survey of two centuries of African American poetry, including major figures and less widely read writers.</p>
+        <p><a href="https://www.penguinrandomhouse.com/books/75496/the-vintage-book-of-african-american-poetry-by-michael-s-harper-and-anthony-walton-editors/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+      </div>
+    </article>
+    <article class="resource">
+      <figure>
+        <a href="https://www.uapress.ua.edu/9780817358006/what-i-say/" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/9780817358006-L.jpg?default=false" alt="Cover of What I Say: Innovative Poetry by Black Writers in America" width="334" height="500" loading="lazy"></a>
+        <figcaption>Book cover: Open Library</figcaption>
+      </figure>
+      <div>
+        <h3><em>What I Say: Innovative Poetry by Black Writers in America</em></h3>
+        <p>Aldon Lynn Nielsen and Lauri Ramey (editors)</p>
+        <p>University of Alabama Press, 2015 &middot; ISBN 9780817358006</p>
+        <p>A companion to Every Goodbye Ain’t Gone, focusing on innovative Black American poetry emerging from the later twentieth century and beyond.</p>
+        <p><a href="https://www.uapress.ua.edu/9780817358006/what-i-say/" target="_blank" rel="noopener noreferrer">View book information</a></p>
       </div>
     </article>
   </section>
@@ -472,6 +625,20 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       </div>
     </article>
     <article class="resource">
+      <figure>
+        <a href="https://renardpress.com/books/phillis-wheatley/" target="_blank" rel="noopener noreferrer"><img src="https://covers.openlibrary.org/b/isbn/9781913724146-L.jpg?default=false" alt="Cover of Poems on Various Subjects, Religious and Moral" width="324" height="500" loading="lazy"></a>
+        <figcaption>Book cover: Open Library</figcaption>
+      </figure>
+      <div>
+        <h3><em>Poems on Various Subjects, Religious and Moral</em></h3>
+        <p>Phillis Wheatley Peters</p>
+        <p>Renard Press, 2020 edition (first published 1773) &middot; ISBN 9781913724146</p>
+        <p>First published in London on September 1, 1773, this landmark volume was the first published poetry collection by an African American poet.</p>
+        <p><a href="https://renardpress.com/books/phillis-wheatley/" target="_blank" rel="noopener noreferrer">View book information</a></p>
+        <p><a href="https://www.loc.gov/item/30020911/" target="_blank" rel="noopener noreferrer">Read the original edition at the Library of Congress</a></p>
+      </div>
+    </article>
+    <article class="resource">
       <figure><a href="https://www.graywolfpress.org/books/postcolonial-love-poem" target="_blank" rel="noopener noreferrer"><img src="https://images.macmillan.com/folio-assets/macmillan_us_frontbookcovers_1000H/9781644450147.jpg" alt="Cover of Postcolonial Love Poem" width="667" height="1000" loading="lazy"></a><figcaption>Book cover: Graywolf Press / Macmillan</figcaption></figure>
       <div><h3><em>Postcolonial Love Poem</em></h3><p>Natalie Diaz</p><p>Graywolf Press, 2020 · ISBN 9781644450147</p><p>Lyrical poems of desire, Native identity, language, land, and the body.</p><p><a href="https://www.graywolfpress.org/books/postcolonial-love-poem" target="_blank" rel="noopener noreferrer">View book information</a></p></div>
     </article>
@@ -745,7 +912,7 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
       const visibleTitle = heading.cloneNode(true);
       const author = details.querySelector("p").textContent.trim()
         .replace(/^Edited by\s+/i, "")
-        .replace(/\s+\(editor\)$/i, "");
+        .replace(/\s+\(editors?\)$/i, "");
       visibleTitle.appendChild(document.createTextNode(" - " + author));
 
       button.addEventListener("click", () => {
