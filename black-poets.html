@@ -1,1 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Discover Black poets and their work, one poet each month.">
+<title>Black Poets | Igneous Journal</title>
+<style>
+:root {
+  --navy: #14233c; --deep-navy: #101d32;
+  --crimson: #a32143; --gold: #d2ad70;
+  --text: #f4eee5; --muted: #c5cdd9;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--navy); color: var(--text); font: 18px/1.75 Georgia, "Times New Roman", serif; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
+header { border-bottom: 1px solid rgba(210,173,112,.35); }
+nav { max-width: 1100px; margin: auto; padding: 20px 28px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--gold); font-weight: bold; font-size: 19px; text-decoration: none; }
+.header-emblem { display: block; width: 76px; height: auto; flex-shrink: 0; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 20px; font: 14px/1.5 Arial, sans-serif; }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--gold); }
+.hero { text-align: center; padding: 90px 26px 75px; border-bottom: 5px solid var(--crimson); background: linear-gradient(145deg, #1c2e4a, var(--navy)); }
+.hero-emblem { display: block; width: clamp(130px, 26vmin, 220px); height: auto; margin: -18px auto 4px; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
+.hero h1 { margin: 4px 0 18px; color: var(--gold); font-size: clamp(42px, 8vw, 88px); line-height: 1.06; font-weight: normal; letter-spacing: .025em; }
+.label { font: 13px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.hero p { max-width: 660px; margin: 0 auto 20px; color: var(--muted); font-size: 20px; }
+.hero .launch { color: var(--gold); font-size: clamp(27px, 5vw, 37px); font-weight: normal; margin: 18px auto 0; }
+.button { display: inline-block; padding: 10px 26px; background: var(--crimson); color: var(--text); font: bold 15px/1.6 Arial, sans-serif; text-decoration: none; border-radius: 3px; }
+.button:hover { background: #bc3154; }
+main { max-width: 930px; margin: auto; padding: 0 28px; }
+section { padding: 54px 0; scroll-margin-top: 20px; }
+section + section { border-top: 1px solid rgba(210,173,112,.28); }
+h2 { color: var(--gold); font-size: clamp(30px, 5vw, 43px); line-height: 1.2; font-weight: normal; margin: 0 0 20px; }
+p { margin: 0 0 17px; }
+.project { background: var(--deep-navy); border-left: 5px solid var(--crimson); padding: 30px; }
+.project h2 { margin: 8px 0 12px; }
+.tagline { color: var(--gold); font-size: 22px; font-style: italic; }
+ul { padding-left: 24px; }
+li { margin: 10px 0; }
+.notice { background: var(--deep-navy); border: 1px solid rgba(210,173,112,.4); padding: 18px 22px; margin-top: 26px; }
+.notice p { margin: 0; }
+footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,173,112,.35); color: var(--muted); font: 14px/1.6 Arial, sans-serif; }
+@media (max-width: 620px) {
+  nav { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 22px; }
+  .nav-links { gap: 14px; }
+  .hero { padding: 65px 22px 55px; }
+  main { padding: 0 22px; }
+  section { padding: 42px 0; }
+  .project { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+[hidden] { display: none !important; }
+.resource { display: grid; grid-template-columns: minmax(120px,180px) minmax(0,1fr); gap: 30px; align-items: start; }
+.resource figure { margin: 0; }
+.resource img { display: block; width: 100%; height: auto; border: 1px solid rgba(210,173,112,.35); }
+.resource figcaption { font: 13px/1.5 Arial,sans-serif; color: var(--muted); margin-top: 8px; }
+.resource h2 { margin: 0 0 12px; }
+.poet-profile { padding: 42px 0; border-bottom: 1px solid rgba(210,173,112,.28); scroll-margin-top: 20px; }
+.poet-profile:first-child { padding-top: 0; }
+.poem { margin-top: 30px; }
+.poem h3 { font-size: 27px; color: var(--gold); font-weight: normal; margin-bottom: 8px; }
+.poem-lines { font: inherit; white-space: pre; overflow-x: auto; padding-bottom: 8px; margin: 18px 0; }
+.byline { color: var(--muted); font-style: italic; }
+.sources { color: var(--muted); font-size: 15px; }
+@media (max-width:620px) { .resource { grid-template-columns: 1fr; gap: 22px; } .resource figure { max-width: 220px; } }
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Main navigation">
+    <a class="brand" href="home.html"><img class="header-emblem" src="emblem.png" alt="" width="1206" height="1011"><span>Igneous Journal</span></a>
+    <div class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="unfinal.html">The Unfinal Review</a>
+      <a href="editors.html">About the Editors</a>
+      <a href="library.html">Library</a>
+      <a href="black-poets.html" aria-current="page">Black Poets</a>
+    </div>
+  </nav>
+</header>
+<div class="hero">
+  <img class="hero-emblem" src="emblem.png" alt="" width="1206" height="1011">
+  <div class="label">Igneous Journal</div>
+  <h1>Black Poets</h1>
+</div>
+<main>
+  <section>
+    <p>Each month, Igneous Journal explores the life and work of a Black poet, introducing readers to the breadth of Black poetic traditions.</p>
+    <p id="upcoming"><strong>Beginning April 2027 with Phillis Wheatley.</strong></p>
+  </section>
+  <section id="poet-archive">
+    <article class="poet-profile" data-month="2027-04" id="wheatley" hidden>
+      <p class="label">April 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://tile.loc.gov/storage-services/service/pnp/ppmsca/02900/02947v.jpg" alt="Portrait of Phillis Wheatley" width="806" height="1024" loading="lazy">
+          <figcaption>1773 portrait attributed to Scipio Moorhead. <a href="https://www.loc.gov/item/2002712199/">Library of Congress</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Phillis Wheatley</h2>
+          <p class="tagline">c. 1753–1784</p>
+          <p>Phillis Wheatley Peters was born in West Africa, transported to Boston as a child, and enslaved by the Wheatley family. In 1773, she published <em>Poems on Various Subjects, Religious and Moral</em>, the first published book of poetry by an African American. Her work explored classical literature, faith, imagination, and the circumstances of her life. She was emancipated after the publication of her collection.</p>
+          <p class="sources"><a href="https://www.loc.gov/item/today-in-history/september-01/">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>To S. M. a Young African Painter, on Seeing His Works</h3>
+        <p class="byline">Phillis Wheatley</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">TO show the lab'ring bosom's deep intent,
+And thought in living characters to paint,
+When first thy pencil did those beauties give,
+And breathing figures learnt from thee to live,
+How did those prospects give my soul delight,
+A new creation rushing on my sight?
+Still, wond'rous youth! each noble path pursue,
+On deathless glories fix thine ardent view:
+Still may the painter's and the poet's fire
+To aid thy pencil, and thy verse conspire!
+And may the charms of each seraphic theme
+Conduct thy footsteps to immortal fame!
+High to the blissful wonders of the skies
+Elate thy soul, and raise thy wishful eyes.
+Thrice happy, when exalted to survey
+That splendid city, crown'd with endless day,
+Whose twice six gates on radiant hinges ring:
+Celestial Salem blooms in endless spring.
+  Calm and serene thy moments glide along,
+And may the muse inspire each future song!
+Still, with the sweets of contemplation bless'd,
+May peace with balmy wings your soul invest!
+But when these shades of time are chas'd away,
+And darkness ends in everlasting day,
+On what seraphic pinions shall we move,
+And view the landscapes in the realms above?
+There shall thy tongue in heav'nly murmurs flow,
+And there my muse with heav'nly transport glow:
+No more to tell of Damon's tender sighs,
+Or rising radiance of Aurora's eyes,
+For nobler themes demand a nobler strain,
+And purer language on th' ethereal plain.
+Cease, gentle muse! the solemn gloom of night
+Now seals the fair creation from my sight.</pre>
+        <p class="sources">Source: <a href="https://www.gutenberg.org/ebooks/409">Poems on Various Subjects, Religious and Moral (1773)</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+    <article class="poet-profile" data-month="2027-05" id="dunbar" hidden>
+      <p class="label">May 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Paul_Laurence_Dunbar_portrait.jpg" alt="Portrait of Paul Laurence Dunbar" width="939" height="1491" loading="lazy">
+          <figcaption>Portrait from <em>The National Cyclopedia of the Colored Race</em> (1919). <a href="https://commons.wikimedia.org/wiki/File:Paul_Laurence_Dunbar_portrait.jpg">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Paul Laurence Dunbar</h2>
+          <p class="tagline">1872–1906</p>
+          <p>Born in Dayton, Ohio, to parents who had experienced enslavement, Dunbar became one of the first internationally recognized Black American poets. He wrote in both literary English and African American dialect, publishing <em>Lyrics of Lowly Life</em> in 1896. His writing includes poems, novels, short stories and lyrics.</p>
+          <p class="sources"><a href="https://www.poetryfoundation.org/poets/paul-laurence-dunbar">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>We Wear the Mask</h3>
+        <p class="byline">Paul Laurence Dunbar</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">We wear the mask that grins and lies,
+It hides our cheeks and shades our eyes,--
+This debt we pay to human guile;
+With torn and bleeding hearts we smile,
+And mouth with myriad subtleties.
+
+Why should the world be over-wise,
+In counting all our tears and sighs?
+Nay, let them only see us, while
+    We wear the mask.
+
+We smile, but, O great Christ, our cries
+To thee from tortured souls arise.
+We sing, but oh the clay is vile
+Beneath our feet, and long the mile;
+But let the world dream otherwise,
+    We wear the mask!</pre>
+        <p class="sources">Source: <a href="https://www.gutenberg.org/ebooks/18338">The Complete Poems of Paul Laurence Dunbar (1913)</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+    <article class="poet-profile" data-month="2027-06" id="hughes" hidden>
+      <p class="label">June 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://tile.loc.gov/storage-services/service/pnp/fsa/8d39000/8d39400/8d39489v.jpg" alt="Portrait of Langston Hughes" width="822" height="1024" loading="lazy">
+          <figcaption>Photograph by Gordon Parks, 1943. <a href="https://www.loc.gov/resource/fsa.8d39489/">Library of Congress, FSA/OWI Collection</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Langston Hughes</h2>
+          <p class="tagline">1902–1967</p>
+          <p>Hughes was a poet, novelist, playwright and essayist whose work helped shape the Harlem Renaissance. Born in Missouri, he traveled widely and drew on everyday Black life, jazz and blues to develop a distinctive poetic voice. His first poetry collection, <em>The Weary Blues</em>, appeared in 1926.</p>
+          <p class="sources"><a href="https://www.poetryfoundation.org/articles/88972/langston-hughes-selections">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>Mother to Son</h3>
+        <p class="byline">Langston Hughes</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">Well, son, I’ll tell you:
+Life for me ain’t been no crystal stair.
+It’s had tacks in it,
+And splinters,
+And boards torn up,
+And places with no carpet on the floor--
+Bare.
+But all the time
+I’s been a-climbin’ on,
+And reachin’ landin’s,
+And turnin’ corners,
+And sometimes goin’ in the dark
+Where there ain’t been no light.
+So boy, don’t you turn back.
+Don’t you set down on the steps
+’Cause you finds it’s kinder hard.
+Don’t you fall now--
+For I’s still goin’, honey,
+I’s still climbin’,
+And life for me ain’t been no crystal stair.</pre>
+        <p class="sources">Source: <a href="https://www.gutenberg.org/ebooks/76889">Caroling Dusk (1927), edited by Countee Cullen</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+    <article class="poet-profile" data-month="2027-07" id="brooks" hidden>
+      <p class="label">July 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Gwendolyn_Brooks.jpg" alt="Portrait of Gwendolyn Brooks" width="1323" height="1573" loading="lazy">
+          <figcaption>Photograph by John Mathew Smith / Kingkongphoto, <a href="https://commons.wikimedia.org/wiki/File:Gwendolyn_Brooks.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Gwendolyn Brooks</h2>
+          <p class="tagline">1917–2000</p>
+          <p>Born in Topeka and raised in Chicago, Brooks published her first nationally circulated poem at age thirteen. Her collections include <em>A Street in Bronzeville</em> (1945) and <em>Annie Allen</em> (1949), which earned her the 1950 Pulitzer Prize in Poetry. She was the first Black recipient of a Pulitzer Prize, and became a committed mentor to generations of writers.</p>
+          <p class="sources"><a href="https://poetlaureate.illinois.gov/laureates/brooks.html">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>Eventide</h3>
+        <p class="byline">Gwendolyn Brooks</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">When the sun sinks behind the mountains,
+And the sky is besprinkled with color,
+And the neighboring brook is peacefully still,
+With a gentle, silent ripple now and then;
+When the flowers send forth sweet odors,
+And the grass is uncommonly green,
+And the air is tranquilly sweet,
+And children flock to their mothers' sides,
+Then worry flees and comforts preside
+For all know it is welcoming evening.</pre>
+        <p class="sources">Source: <a href="https://www.cambridge.org/core/books/abs/invention-of-evening/later-inventions/E5330693819A0B186A574329986B29C5">American Childhood (October 1930), reproduced in Christopher R. Miller’s The Invention of Evening</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+    <article class="poet-profile" data-month="2027-08" id="mckay" hidden>
+      <p class="label">August 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/d/d8/Claude_McKay.jpg" alt="Portrait of Claude McKay" width="432" height="546" loading="lazy">
+          <figcaption>Portrait from <em>Spring in New Hampshire</em> (1920), photographer unknown. <a href="https://commons.wikimedia.org/wiki/File:Claude_McKay.jpg">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Claude McKay</h2>
+          <p class="tagline">1889–1948</p>
+          <p>Born in Jamaica, McKay published collections in Jamaican dialect before moving to the United States in 1912. A major figure of the Harlem Renaissance, he worked across poetry, fiction and essays, using established forms such as the sonnet to explore migration, desire, memory, resistance and belonging. His collection <em>Harlem Shadows</em> was published in 1922.</p>
+          <p class="sources"><a href="https://www.poetryfoundation.org/poets/claude-mckay">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>The Tropics in New York</h3>
+        <p class="byline">Claude McKay</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">Bananas ripe and green, and ginger-root,
+  Cocoa in pods and alligator pears,
+And tangerines and mangoes and grape fruit,
+  Fit for the highest prize at parish fairs,
+
+Set in the window, bringing memories
+  Of fruit-trees laden by low-singing rills,
+And dewy dawns, and mystical blue skies
+  In benediction over nun-like hills.
+
+My eyes grew dim, and I could no more gaze;
+  A wave of longing through my body swept,
+And, hungry for the old, familiar ways,
+  I turned aside and bowed my head and wept.</pre>
+        <p class="sources">Source: <a href="https://www.gutenberg.org/ebooks/64989">Harlem Shadows (1922)</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+    <article class="poet-profile" data-month="2027-09" id="grimke" hidden>
+      <p class="label">September 2027</p>
+      <div class="resource">
+        <figure>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/11/Miss_Angelina_W._Grimk%C3%A9.jpg" alt="Portrait of Angelina Weld Grimké" width="484" height="760" loading="lazy">
+          <figcaption>Portrait published in <em>Negro Poets and Their Poems</em> (1923), digitized by NYPL. <a href="https://commons.wikimedia.org/wiki/File:Miss_Angelina_W._Grimk%C3%A9.jpg">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <div>
+          <h2>Angelina Weld Grimké</h2>
+          <p class="tagline">1880–1958</p>
+          <p>Born in Boston, Grimké was a poet, playwright, journalist and educator. Her writing ranges from meditations on nature and intimate feeling to examinations of racial violence, including her play <em>Rachel</em>. Her verse appeared in important Black poetry anthologies, including <em>Caroling Dusk</em> (1927).</p>
+          <p class="sources"><a href="https://www.poetryfoundation.org/poets/angelina-weld-grimke">Biographical source</a>.</p>
+        </div>
+      </div>
+      <div class="poem">
+        <h3>A Winter Twilight</h3>
+        <p class="byline">Angelina Weld Grimké</p>
+        <pre class="poem-lines" tabindex="0" aria-label="Poem text">A silence slipping around like death,
+Yet chased by a whisper, a sigh, a breath;
+One group of trees, lean, naked and cold,
+Inking their crests ’gainst a sky green-gold;
+One path that knows where the corn flowers were;
+Lonely, apart, unyielding, one fir;
+And over it softly leaning down,
+One star that I loved ere the fields went brown.</pre>
+        <p class="sources">Source: <a href="https://www.gutenberg.org/ebooks/76889">Caroling Dusk (1927), edited by Countee Cullen</a>. Poem in the U.S. public domain.</p>
+      </div>
+    </article>
+  </section>
+</main>
+<footer>Igneous Journal</footer>
+
+<script>
+(function () {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit"
+  }).formatToParts(new Date());
+  const year = parts.find(part => part.type === "year").value;
+  const month = parts.find(part => part.type === "month").value;
+  const currentMonth = year + "-" + month;
+  const archive = document.getElementById("poet-archive");
+  const profiles = Array.from(archive.querySelectorAll("[data-month]"));
+  const published = profiles.filter(profile => profile.dataset.month <= currentMonth)
+    .sort((a, b) => b.dataset.month.localeCompare(a.dataset.month));
+  document.getElementById("upcoming").hidden = published.length > 0;
+  published.forEach(profile => {
+    profile.hidden = false;
+    archive.appendChild(profile);
+  });
+})();
+</script>
+
+</body>
+</html>
