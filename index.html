@@ -1,1 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Igneous Journal is an independent literary journal and the home of The Unfinal Review.">
+  <title>Igneous Journal</title>
+  <style>
+    :root {
+      --navy: #14233c;
+      --deep-navy: #101d32;
+      --crimson: #a32143;
+      --gold: #d2ad70;
+      --text: #f4eee5;
+      --muted: #c5cdd9;
+    }
 
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--text);
+      font: 18px/1.75 Georgia, "Times New Roman", serif;
+    }
+
+    a { color: inherit; }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 5px;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(210,173,112,.35);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 19px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 96px 26px 82px;
+      border-bottom: 5px solid var(--crimson);
+      background: linear-gradient(145deg, #1c2e4a, var(--navy));
+    }
+
+    .hero h1 {
+      margin: 4px 0 18px;
+      color: var(--gold);
+      font-size: clamp(44px, 8vw, 88px);
+      line-height: 1.06;
+      font-weight: normal;
+      letter-spacing: .025em;
+    }
+
+    .label {
+      font: 13px/1.5 Arial, sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 20px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px 26px;
+      background: var(--crimson);
+      color: var(--text);
+      font: bold 15px/1.6 Arial, sans-serif;
+      text-decoration: none;
+      border-radius: 3px;
+    }
+
+    .button:hover { background: #bc3154; }
+
+    main {
+      max-width: 930px;
+      margin: auto;
+      padding: 0 28px;
+    }
+
+    section {
+      padding: 60px 0;
+      scroll-margin-top: 20px;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(210,173,112,.28);
+    }
+
+    h2 {
+      color: var(--gold);
+      font-size: clamp(30px, 5vw, 43px);
+      line-height: 1.2;
+      font-weight: normal;
+      margin: 0 0 20px;
+    }
+
+    p { margin: 0 0 17px; }
+
+    .project {
+      background: var(--deep-navy);
+      border-left: 5px solid var(--crimson);
+      padding: 30px;
+    }
+
+    .project h2 { margin: 8px 0 12px; }
+
+    .tagline {
+      color: var(--gold);
+      font-size: 22px;
+      font-style: italic;
+    }
+
+    ul { padding-left: 24px; }
+
+    li { margin: 10px 0; }
+
+    .notice {
+      background: var(--deep-navy);
+      border: 1px solid rgba(210,173,112,.4);
+      padding: 18px 22px;
+      margin-top: 26px;
+    }
+
+    .notice p { margin: 0; }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(210,173,112,.35);
+      color: var(--muted);
+      font: 14px/1.6 Arial, sans-serif;
+    }
+
+    @media (max-width: 620px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 18px 22px;
+      }
+      .nav-links { gap: 14px; }
+      .hero { padding: 68px 22px 60px; }
+      main { padding: 0 22px; }
+      section { padding: 42px 0; }
+      .project { padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">Igneous Journal</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#unfinal">The Unfinal Review</a>
+        <a href="#submissions">Submission Guidelines</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero" id="home">
+    <div class="label">Literature · Arts · Ideas</div>
+    <h1>Igneous Journal</h1>
+    <p>An independent literary journal dedicated to creative expression, transformation, and discovery.</p>
+    <a class="button" href="#unfinal">The Unfinal Review</a>
+  </div>
+
+  <main>
+    <section id="about">
+      <h2>About Igneous Journal</h2>
+      <p>Igneous Journal is an independent publication dedicated to literature, the arts, and creative ideas. Its name draws inspiration from igneous rock, formed as molten material cools and takes shape, reflecting the ways creative work can emerge through pressure, uncertainty, and transformation.</p>
+      <p>The journal creates space for imaginative writing, artistic exploration, and special literary projects, beginning with The Unfinal Review.</p>
+    </section>
+
+    <section id="unfinal">
+      <article class="project">
+        <div class="label">A Special Project of Igneous Journal</div>
+        <h2>The Unfinal Review</h2>
+        <p class="tagline">Making space for the rejected.</p>
+        <p>The Unfinal Review is dedicated to discovering literary merit in previously rejected creative works. We believe that rejection is not a definitive measure of artistic value. A piece that does not resonate with one editor may profoundly move another reader.</p>
+        <p>Rejection is the condition for submission. Literary excellence is the condition for publication.</p>
+        <a class="button" href="#submissions">Submission Guidelines</a>
+      </article>
+    </section>
+
+    <section id="submissions">
+      <h2>Submission Guidelines</h2>
+      <p>The Unfinal Review will consider creative writing that has been rejected by at least one other literary publication.</p>
+      <ul>
+        <li>Previously rejected poetry, fiction, creative nonfiction, and experimental literature.</li>
+        <li>Revised versions of previously rejected writing are welcome.</li>
+        <li>Submissions must be the writer's own original work.</li>
+        <li>Previous rejection establishes eligibility, not a guarantee of acceptance.</li>
+      </ul>
+      <div class="notice">
+        <p><strong>Submissions are not yet open.</strong> Full guidelines, submission dates, and submission instructions will be announced before the call for submissions opens.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Igneous Journal</footer>
+</body>
+</html>
