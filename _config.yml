@@ -1,0 +1,12 @@
+exclude:
+  - README.md
+  - advisors.html
+  - august2027.html
+  - black-poets.html
+  - editors.html
+  - featured-poet.html
+  - featured-poet-application.html
+  - library.html
+  - poet-spotlight.html
+  - poet-spotlight-application.html
+  - unfinal.html
