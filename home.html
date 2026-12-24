@@ -59,7 +59,15 @@ footer { text-align: center; padding: 28px 20px; border-top: 1px solid rgba(210,
 #newsletter-dialog .signup-emblem { display: block; width: 118px; height: auto; margin: 0 auto 8px; clip-path: polygon(49.8% 13.3%, 87.1% 85.4%, 12.4% 85.4%); }
 #newsletter-dialog h2 { font-size: clamp(28px, 6vw, 34px); margin: 5px 0 14px; }
 #newsletter-dialog p { font-size: 17px; line-height: 1.55; }
-#newsletter-dialog .signup-frame { display: block; width: 100%; height: 260px; border: 0; border-radius: 4px; margin: 16px 0 0; background: #fff; }
+#newsletter-dialog form { margin-top: 20px; text-align: left; }
+#newsletter-dialog label { display: block; font: 15px/1.5 Arial, sans-serif; margin-bottom: 7px; }
+#newsletter-dialog input[type="email"] { width: 100%; padding: 12px; border: 1px solid var(--gold); border-radius: 3px; background: var(--navy); color: var(--text); font: 16px/1.5 Arial, sans-serif; }
+#newsletter-dialog input[type="email"]::placeholder { color: var(--muted); }
+#newsletter-dialog .signup-submit { width: 100%; margin-top: 12px; border: 0; cursor: pointer; }
+#newsletter-dialog .signup-frame { width: 100%; height: 280px; border: 1px solid var(--gold); border-radius: 4px; margin: 12px 0 0; background: var(--navy); }
+#newsletter-dialog .signup-frame[hidden], #newsletter-dialog form[hidden], #newsletter-dialog .signup-response-title[hidden], #newsletter-dialog .signup-retry[hidden] { display: none; }
+#newsletter-dialog .signup-response-title { color: var(--gold); margin: 16px 0 0; font: 15px/1.5 Arial, sans-serif; }
+#newsletter-dialog .signup-retry { cursor: pointer; background: none; border: 0; text-decoration: underline; color: var(--gold); margin-top: 8px; font: 14px/1.5 Arial, sans-serif; }
 #newsletter-dialog .signup-note { color: var(--muted); font: 13px/1.5 Arial, sans-serif; margin: 14px 0 0; }
 #newsletter-dialog button:focus-visible, #newsletter-dialog input:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 footer .subscribe-link { display: inline-block; margin-left: 12px; color: var(--gold); }
@@ -116,14 +124,22 @@ footer .subscribe-link { display: inline-block; margin-left: 12px; color: var(--
   <img class="signup-emblem" src="emblem.png" alt="" width="1206" height="1011">
   <h2 id="newsletter-heading">Stay Connected with Igneous Journal</h2>
   <p id="newsletter-description">Subscribe for publication announcements, calls for submissions, poet features and journal updates.</p>
-  <iframe class="signup-frame" title="Igneous Journal email signup" src="https://buttondown.com/igneous?as_embed=true" loading="lazy"></iframe>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/igneous" method="post" target="newsletter-response" class="embeddable-buttondown-form">
+    <label for="newsletter-email">Email address</label>
+    <input type="email" id="newsletter-email" name="email" autocomplete="email" placeholder="you@example.com" required>
+    <input type="hidden" name="embed" value="1">
+    <button class="button signup-submit" type="submit">Subscribe</button>
+  </form>
+  <p class="signup-response-title" id="signup-response-title" hidden>Complete your subscription below.</p>
+  <iframe id="newsletter-response" name="newsletter-response" class="signup-frame" title="Subscription response" src="about:blank" hidden></iframe>
+  <button class="signup-retry" type="button" hidden>Try another email address</button>
   <p class="signup-note">You can unsubscribe at any time.</p>
 </dialog>
 <script>
 (function () {
   const dialog = document.getElementById('newsletter-dialog');
   const openLink = document.getElementById('newsletter-open');
-  const storageKey = 'igneous-newsletter-dismissed-v2';
+  const storageKey = 'igneous-newsletter-dismissed-v3';
   const pause = 30 * 24 * 60 * 60 * 1000;
   if (typeof dialog.showModal !== 'function') return;
   let seenThisVisit = false;
@@ -157,6 +173,25 @@ footer .subscribe-link { display: inline-block; margin-left: 12px; color: var(--
     if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   dialog.addEventListener('close', rememberDismissal);
+  const signupForm = dialog.querySelector('form');
+  const signupInput = document.getElementById('newsletter-email');
+  const responseFrame = document.getElementById('newsletter-response');
+  const responseTitle = document.getElementById('signup-response-title');
+  const retryButton = dialog.querySelector('.signup-retry');
+  signupForm.addEventListener('submit', function () {
+    responseTitle.hidden = false;
+    responseFrame.hidden = false;
+    retryButton.hidden = false;
+    setTimeout(function () { signupForm.hidden = true; }, 0);
+  });
+  retryButton.addEventListener('click', function () {
+    responseFrame.hidden = true;
+    responseTitle.hidden = true;
+    retryButton.hidden = true;
+    responseFrame.src = 'about:blank';
+    signupForm.hidden = false;
+    signupInput.focus();
+  });
   if (shouldShow()) timer = setTimeout(openSignup, 3000);
 })();
 </script>
